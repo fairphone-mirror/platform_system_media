@@ -137,7 +137,7 @@ static inline struct mixer_ctl *index_to_ctl(struct audio_route *ar,
     return ar->mixer_state[ctl_index].ctl;
 }
 
-#if 0
+#if 1
 static void path_print(struct audio_route *ar, struct mixer_path *path)
 {
     unsigned int i;
@@ -817,6 +817,7 @@ int audio_route_apply_path(struct audio_route *ar, const char *name)
     }
 
     path_apply(ar, path);
+    path_print(ar, path);
 
     return 0;
 }
